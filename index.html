@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эн+ | О компании</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        img {
+            width: 700px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .bloki {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .block {
+            width: 300px;
+            background-color: white;
+            margin: 15px;
+            padding: 15px;
+            border-left: 5px solid #f05a28;
+        }
+    </style>
+    <script>
+        function toggleMenu() {
+            let x = document.getElementById('menu');
+            if (x.style.right == '0px') {
+                x.style.right = '-260px';
+            } else {
+                x.style.right = '0px';
+            }
+        }
+    </script>
+</head>
+<body>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="menu" id="menu">
+        <a href="index.html">О компании</a>
+        <a href="news.html">Новости</a>
+        <a href="currency.html">Курс валют</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="video.html">Видео</a>
+    </div>
+
+    <header>
+        <img src="logo.jpg" class="logo">
+    </header>
+
+    <main>
+        <h1>О компании</h1>
+        <p>
+            <b>МКПАО «Эн+ Груп»</b> — российская компания, работающая в сфере энергетики, 
+            металлургии и добычи полезных ископаемых.
+        </p>
+        <p>
+            Компания была создана в <u>2002 году</u>. 
+            Основателем компании является <i>Олег Дерипаска</i>.
+        </p>
+        <img src="info1.jpg">
+
+        <h2>Направления деятельности</h2>
+        <p>
+            Основные направления деятельности:
+        </p>
+        <p>
+            — гидроэнергетика;<br>
+            — производство алюминия;<br>
+            — добыча бокситов;<br>
+            — металлургия;<br>
+            — логистика.
+        </p>
+        <p>
+            Эн+ управляет крупными гидроэлектростанциями в Сибири и является крупнейшим производителем 
+            алюминия за пределами Китая. Больше информации доступно на <a href="https://enplusgroup.ru" target="_blank">официальном сайте группы</a>.
+        </p>
+        <img src="info2.jpg">
+
+        <h2>История компании</h2>
+        <p>
+            В 2003 году компания получила контроль над рядом алюминиевых производств.
+        </p>
+        <p>
+            В 2007 году En+ увеличила долю владения Иркутскэнерго.
+        </p>
+        <p>
+            В 2017 году компания провела IPO на Лондонской фондовой бирже.
+        </p>
+        <p>
+            В 2019 году компания была перерегистрирована в России.
+        </p>
+        <img src="info3.jpg">
+
+        <h2>Основная информация</h2>
+        <div class="bloki">
+            <div class="block">
+                <h3>2002 год</h3>
+                <p>Основание компании Эн+.</p>
+            </div>
+            <div class="block">
+                <h3>19,5 ГВт</h3>
+                <p>Мощность энергетических активов.</p>
+            </div>
+            <div class="block">
+                <h3>РУСАЛ</h3>
+                <p>Эн+ владеет долей компании РУСАЛ.</p>
+            </div>
+            <div class="block">
+                <h3>Экология</h3>
+                <p>Компания снижает выбросы парниковых газов.</p>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" class="btn-up">^</a>
+
+    <footer>
+        &copy; Петухова Виктория, ФБИ-43, 2026
+    </footer>
+
+</body>
+</html>

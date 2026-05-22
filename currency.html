@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эн+ | Курс валют</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="https://www.cbr-xml-daily.ru/money.js"></script>
+    <style>
+        .box {
+            background: white;
+            padding: 20px;
+            border-left: 5px solid #f05a28;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .calc-inputs input, .calc-inputs button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .calc-inputs button {
+            background: #005f5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .calc-inputs button:hover {
+            background: #004c4c;
+        }
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 300px;
+            margin-top: 20px;
+            border-bottom: 2px solid #333;
+            border-left: 2px solid #333;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+        .bar {
+            width: 20px;
+            background: #005f5f;
+            cursor: pointer;
+            text-align: center;
+            color: white;
+            font-size: 10px;
+            transition: 0.2s;
+        }
+        .bar:hover {
+            background: #008080;
+        }
+        .info {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #005f5f;
+        }
+        .selected {
+            background: #f05a28 !important;
+        }
+    </style>
+
+    <script>
+        let ratesArray = [];
+        let datesArray = [];
+        let currentAedRate = 0;
+
+        function toggleMenu() {
+            let menu = document.getElementById('menu');
+            if (menu.style.right == '0px') {
+                menu.style.right = '-260px';
+            } else {
+                menu.style.right = '0px';
+            }
+        }
+
+        async function initPage() {
+            const url = "https://www.cbr-xml-daily.ru/daily_json.js";
+            let res = await fetch(url);
+            let data = await res.json();
+
+            currentAedRate = data.Valute.AED.Value; 
+
+            document.getElementById("todayRate").innerText = "1 AED = " + currentAedRate.toFixed(2) + " RUB";
+
+            getChartData(currentAedRate);
+        }
+
+        function calcRub() {
+            let rubVal = document.getElementById("rub").value;
+            let res = fx(rubVal).from("RUB").to("AED");
+            document.getElementById("result").innerText = res.toFixed(2) + " AED";
+        }
+
+        function calcAed() {
+            let aedVal = document.getElementById("aed").value;
+            let res = fx(aedVal).from("AED").to("RUB");
+            document.getElementById("result").innerText = res.toFixed(2) + " RUB";
+        }
+
+        async function getChartData(currentRate) {
+            ratesArray = [];
+            datesArray = [];
+
+            let today = new Date();
+
+            for(let i = 30; i >= 0; i--) {
+                let d = new Date();
+                d.setDate(today.getDate() - i);
+                
+                let dateStr = d.toISOString().split("T")[0];
+                let url = "https://www.cbr-xml-daily.ru/archive/" + dateStr + "/daily_json.js";
+
+                try {
+                    let res = await fetch(url);
+                    let data = await res.json();
+                    let rate = data.Valute.AED.Value;
+
+                    ratesArray.push(rate);
+                    datesArray.push(dateStr);
+                } catch(e) {
+                    ratesArray.push(currentRate);
+                    datesArray.push(dateStr);
+                }
+            }
+
+            buildChart();
+        }
+
+        function buildChart() {
+            let chartDiv = document.getElementById("chart");
+            chartDiv.innerHTML = "";
+
+            for(let i = 0; i < ratesArray.length; i++) {
+                let bar = document.createElement("div");
+                bar.className = "bar";
+                
+                bar.style.height = (ratesArray[i] * 10) + "px";
+                
+                bar.onclick = function () {
+                    let allBars = document.getElementsByClassName("bar");
+                    for(let b of allBars) {
+                        b.classList.remove("selected");
+                    }
+
+                    bar.classList.add("selected");
+
+                    document.getElementById("info").innerText = 
+                        datesArray[i] + " → " + ratesArray[i].toFixed(2) + " RUB";
+                };
+
+                chartDiv.appendChild(bar);
+            }
+        }
+    </script>
+</head>
+
+<body onload="initPage()">
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="menu" id="menu">
+        <a href="index.html">О компании</a>
+        <a href="news.html">Новости</a>
+        <a href="currency.html">Курс валют</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="video.html">Видео</a>
+    </div>
+
+    <header>
+        <img src="logo.jpg" class="logo" alt="Логотип">
+    </header>
+
+    <main>
+        <h1>Курс валют (AED)</h1>
+
+        <div class="box">
+            <h3 style="margin-top: 0;">Актуальный курс</h3>
+            <div id="todayRate" style="font-size: 20px; font-weight: bold; color: #f05a28;">Загрузка курса...</div>
+        </div>
+
+        <div class="box calc-inputs">
+            <h3 style="margin-top: 0;">Калькулятор</h3>
+            
+            <input type="number" id="rub" placeholder="Сумма в RUB">
+            <button onclick="calcRub()">В дирхамы (AED)</button>
+            <br>
+            <input type="number" id="aed" placeholder="Сумма в AED">
+            <button onclick="calcAed()">В рубли (RUB)</button>
+
+            <div id="result" class="info">Здесь будет результат</div>
+        </div>
+
+        <div class="box">
+            <h3 style="margin-top: 0;">Изменение курса за 30 дней</h3>
+            
+            <div id="info" class="info">Выберите столбец для просмотра информации</div>
+            
+            <div id="chart" class="chart">
+                <p style="padding: 20px">Идет загрузка архива ЦБ. Пожалуйста, подождите.</p>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" class="btn-up">^</a>
+
+    <footer>
+        &copy; Петухова Виктория, ФБИ-43, 2026
+    </footer>
+
+</body>
+</html>

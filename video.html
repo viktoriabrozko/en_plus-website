@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эн+ | Видео</title>
+    <link rel="stylesheet" href="main.css">
+    <script>
+        function toggleMenu() {
+            let menu = document.getElementById('menu');
+            menu.style.right = (menu.style.right == '0px') ? '-260px' : '0px';
+        }
+    </script>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="menu" id="menu">
+        <a href="index.html">О компании</a>
+        <a href="news.html">Новости</a>
+        <a href="currency.html">Курс валют</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="video.html">Видео</a>
+    </div>
+
+    <header>
+        <img src="logo.jpg" class="logo" alt="Логотип">
+    </header>
+
+    <main>
+        <h1>Видео о компании</h1>
+
+        <div class="box">
+            <h3>Корпоративный ролик</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/H-sHmT0MlAI" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </main>
+
+    <a href="#" class="btn-up">^</a>
+
+    <footer>
+        &copy; 2026 Петухова Виктория, ФБИ-43
+    </footer>
+
+</body>
+</html>

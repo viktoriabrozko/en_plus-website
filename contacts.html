@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эн+ | Контакты</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+            .box {
+            background-color: white;
+            margin-top: 30px;
+            padding: 20px;
+            border-left: 5px solid #f05a28;
+        }
+    </style>
+    <script>
+        function toggleMenu() {
+            let menu = document.getElementById('menu');
+            if (menu.style.right == '0px') {
+                menu.style.right = '-260px';
+            } else {
+                menu.style.right = '0px';
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="menu" id="menu">
+        <a href="index.html">О компании</a>
+        <a href="news.html">Новости</a>
+        <a href="currency.html">Курс валют</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="video.html">Видео</a>
+    </div>
+
+    <header>
+        <img src="logo.jpg" class="logo" alt="Логотип">
+    </header>
+
+    <main>
+        <h1>Контактная информация</h1>
+
+        <div class="box">
+            <h3>Центральный офис</h3>
+            <p><strong>Адрес:</strong> 119049, г. Москва, ул. Коровий Вал, д. 5, стр. 1</p>
+            <p><strong>Телефон:</strong> +7 (495) 720-51-00</p>
+            <p><strong>Факс:</strong> +7 (495) 720-51-01</p>
+            <p><strong>Электронная почта:</strong> <a href="mailto:info@enplus.ru">info@enplus.ru</a></p>
+        </div>
+
+        <div class="box">
+            <h3>Дополнительные контакты</h3>
+            <p><strong>Для СМИ:</strong> <a href="mailto:press-center@enplus.ru">press-center@enplus.ru</a></p>
+            <p><strong>Связи с инвесторами:</strong> +7 (495) 720-51-80</p>
+            <p><strong>Карьера в компании:</strong> <a href="mailto:hr@enplus.ru">hr@enplus.ru</a></p>
+        </div>
+
+        <div class="box">
+            <h3>Расположение на карте</h3>
+            <iframe class="map-frame" src="https://yandex.ru/map-widget/v1/?um=constructor%3A984fbe431525a72df9e8cb28db64805e6b778263bf2fb57f9208044738db2923&amp;source=constructor"></iframe>
+        </div>
+    </main>
+
+    <a href="#" class="btn-up">^</a>
+
+    <footer>
+        &copy; Петухова Виктория, ФБИ-43, 2026
+    </footer>
+
+</body>
+</html>
